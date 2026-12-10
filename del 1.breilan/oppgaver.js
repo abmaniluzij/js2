@@ -40,8 +40,8 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 //    og skriv det ut med console.log.
 //
 // Sjekk: Konsollen viser <p id="info">. Står det null, er id-en skrevet feil.
-
-
+const tittel = document.getElementById("tittel");
+console.log(tittel);
 
 
 // ---------- Oppgave 2: Endre tekst ----------
@@ -67,7 +67,7 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 
 
 tittel.textContent = navn;
-const  infoElement= document.getElementById("info");
+const infoElement = document.getElementById("info");
 infoElement.textContent = info;
 
 
@@ -81,8 +81,8 @@ infoElement.textContent = info;
 // Oppgaver:
 // a) Gi tittel en farge.
 // b) Gi infoElement en bakgrunnsfarge.
-
-
+tittel.style.color = "yellow"
+infoElement.style.backgroundColor = "grey"
 
 // ---------- Oppgave 4: Reagere på et klikk ----------
 // Byggekloss: addEventListener("click", function () { ... })
@@ -98,7 +98,17 @@ infoElement.textContent = info;
 // Fjern // foran eksempelet og klikk på «Bytt farge».
 //
 // Sjekk: Konsollen viser «Du klikket på knappen!» ved hvert klikk.
+const fargeKnapp = document.getElementById("fargeKnapp")
 
+fargeKnapp.addEventListener("click",
+    function colorFunction() {
+        if (i >= 5) {
+            i = 0
+        }
+        tittel.style.color = tittelfarge[i]
+        i++
+        console.log("Du klikket på knappen!");
+    });
 
 // ---------- Oppgave 5: Klikk som endrer siden ----------
 // Her setter du sammen oppgave 3 og 4.
@@ -110,7 +120,8 @@ infoElement.textContent = info;
 // Tips: Lag en liste med farger og en som teller når du går til neste farge. 
 // Sjekk: Tittelen bytter farge når du klikker.
 
-
+const tittelfarge = ["green", "blue", "yellow", "grey", "red"];
+let i = 0
 
 
 // ---------- Oppgave 6: Telle klikk ----------
@@ -128,8 +139,15 @@ infoElement.textContent = info;
 // b) Når kommerKnapp klikkes, skal antall øke med 1 og vises i antallDeltakere.
 //
 // Sjekk: Tre klikk gir «3 har sagt at de kommer.»
+let antall = 0
+const kommerKnapp = document.getElementById("kommerKnapp");
+const antallDeltakere = document.getElementById("antallDeltakere");
 
-
+kommerKnapp.addEventListener("click",
+    function antallFunction() {
+        antall++
+        antallDeltakere.textContent = antall
+    })
 
 // ---------- Oppgave 7: Lese det brukeren skriver ----------
 // Byggekloss: felt.value
