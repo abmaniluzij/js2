@@ -161,7 +161,23 @@ kommerKnapp.addEventListener("click",
 // b) Når hilsKnapp klikkes, skriv navnFelt.value ut med console.log.
 // c) Vis «Velkommen til BreiLAN, Sara!» i hilsen, med navnet brukeren skrev.
 //    Hint: "Velkommen til BreiLAN, " + navnFelt.value + "!"
+const navnFelt = document.getElementById("navnFelt");
+const hilsKnapp = document.getElementById("hilsKnapp");
+const hilsen = document.getElementById("hilsen");
 
+
+hilsKnapp.addEventListener("click",
+    function navnfeltfunction() {
+        console.log(navnFelt.value);
+        if (navnFelt.value === "") {
+            hilsen.textContent = ("Skriv navnet ditt først.");
+
+        } else {
+            hilsen.textContent = ("Velkommen til BreiLAN, " + navnFelt.value + "!")
+        }
+
+
+    });
 
 
 // ---------- Oppgave 8: Sjekk det brukeren skriver ----------
@@ -179,6 +195,7 @@ kommerKnapp.addEventListener("click",
 // vise «Skriv navnet ditt først.»
 
 
+//svar på oppgave 7
 
 // ---------- Oppgave 9: Lage et nytt element ----------
 // Vi skal bruke:  document.createElement og appendChild
@@ -195,9 +212,18 @@ kommerKnapp.addEventListener("click",
 // a) Finn id="spill" og lagre det i variabelen spillListe.
 // b) Legg til «Minecraft» i lista, som i eksempelet.
 // c) Legg til «Rocket League» på samme måte.
+const spillListe = document.getElementById("spill");
+/*const limin = document.createElement("li");
+//const lirok = document.createElement("li");
+
+//limin.textContent = "Minecraft";
 
 
+//spillListe.appendChild(limin);
 
+//lirok.textContent = "Rocket League";
+spillListe.appendChild(lirok);
+*/
 
 // ---------- Oppgave 10: Lister med en løkke ----------
 // Her setter du sammen oppgave 9 og for-løkken. Løkka lager ett <li> per spill.
@@ -216,4 +242,20 @@ kommerKnapp.addEventListener("click",
 //
 // Sjekk: Siden viser fem spill, fire lag og «4 lag er påmeldt».
 
+const lagListe = document.getElementById("lag");
 
+const antallLag = document.getElementById("antallLag");
+
+ for (let i = 0; i < lag.length; i++) {
+  const li = document.createElement("li");
+   li.textContent = lag[i];
+   lagListe.appendChild(li);
+ }
+
+ antallLag.textContent = (lag.length +" "+ "lag er påmeldt")
+
+ for (let i = 0; i < spill.length; i++) {
+  const li = document.createElement("li");
+   li.textContent = spill[i];
+   spillListe.appendChild(li);
+ }
